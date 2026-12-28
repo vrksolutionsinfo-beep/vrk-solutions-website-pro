@@ -1,0 +1,27 @@
+---
+import Layout from '../../components/Layout.astro'
+import Intro from '../../components/Intro.astro'
+import Catalog from '../../components/Catalog.astro'
+import Business from '../../components/Business.astro'
+import FAQ from '../../components/FAQ.astro'
+import Stack from '../../components/Stack.astro'
+---
+
+<Layout
+  title="Software Development Services in India"
+  description="Compare web development, Android and iOS apps, SaaS, ERP systems and custom software from VRK Solutions in Kakinada, India."
+>
+  <Intro
+    label="Services"
+    heading="Software Development Services"
+    intro="Reach new customers, launch a subscription product or bring your business operations into one place."
+  >
+    <a href="/#planner" class="btn actions">
+      Plan Your Project
+    </a>
+    <Stack slot="art" />
+  </Intro>
+  <Catalog />
+  <Business />
+  <FAQ />
+</Layout>

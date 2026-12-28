@@ -1,0 +1,25 @@
+---
+import Layout from '../components/Layout.astro'
+import Intro from '../components/Intro.astro'
+---
+
+<Layout
+  title="404 – Page Not Found"
+  description="Return to VRK Solutions or browse our software development services."
+  error
+>
+  <Intro
+    label="404"
+    heading="Page Not Found"
+    intro="The address may have changed. You can start again from the homepage or explore our services."
+  >
+    <div class="actions">
+      <a href="/" class="btn">
+        Back to Home
+      </a>
+      <a href="/services" class="btn outline">
+        Our Services
+      </a>
+    </div>
+  </Intro>
+</Layout>

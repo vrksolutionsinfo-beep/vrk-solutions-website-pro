@@ -1,0 +1,27 @@
+---
+import { Plus } from '@lucide/astro'
+import { questions } from '../data/content'
+import type { Pair } from '../data/services'
+interface Props {
+  items?: Pair[]
+}
+const { items = questions } = Astro.props
+---
+
+<section class="section wrap accordion faq">
+  <div>
+    <div class="eyebrow">FAQs</div>
+    <h2>Frequently Asked Questions</h2>
+  </div>
+  <div>
+    {items.map(([t, d]) => (
+      <details>
+        <summary>
+          {t}
+          <Plus />
+        </summary>
+        <p>{d}</p>
+      </details>
+    ))}
+  </div>
+</section>

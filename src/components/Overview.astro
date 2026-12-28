@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets'
+import work from '../assets/work.png'
+---
+
+<section class="wrap split section about">
+  <div class="work-scene">
+    <Image
+      src={work}
+      widths={[480, 760, 1100]}
+      sizes="(max-width:760px) 90vw, 44vw"
+      alt="Developer working on code and a business dashboard in a sunlit workspace"
+    />
+  </div>
+  <div>
+    <div class="eyebrow">About VRK Solutions</div>
+    <h2>Your Technology Partner for a Digital-First World</h2>
+    <p>
+      VRK Solutions is a software development company in Kakinada, Andhra Pradesh. We help startups, small
+      businesses and enterprises launch products and simplify daily operations.
+    </p>
+    <p>
+      Our mission is to build reliable software around your business, with room to grow as your needs change.
+    </p>
+    <a href={Astro.props.about ? '/process' : '/about'} class="link">
+      {Astro.props.about ? 'Our Development Process' : 'More About Us'}
+    </a>
+  </div>
+</section>

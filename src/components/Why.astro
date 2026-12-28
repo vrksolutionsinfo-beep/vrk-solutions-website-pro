@@ -1,0 +1,17 @@
+---
+import { reasons } from '../data/content'
+---
+
+<section class="section wrap philosophy">
+  <div class="eyebrow">Our Philosophy</div>
+  <h2>Why Choose VRK Solutions?</h2>
+  <div class="reasons spaced">
+    {reasons.map(([Icon, t, d]) => (
+      <div>
+        <Icon />
+        <h3>{t}</h3>
+        <p>{d}</p>
+      </div>
+    ))}
+  </div>
+</section>

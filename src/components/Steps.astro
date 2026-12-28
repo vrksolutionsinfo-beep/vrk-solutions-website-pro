@@ -1,0 +1,30 @@
+---
+import { steps } from '../data/content'
+import { Plus } from '@lucide/astro'
+const { full = false } = Astro.props
+---
+
+<section class="section wrap split accordion timeline">
+  <div>
+    <div class="eyebrow">Development Process</div>
+    <h2>{full ? 'Seven Steps to Launch and Beyond' : 'From Idea to Launch'}</h2>
+    <p>Follow the decisions, deliverables and checks at each stage of development.</p>
+    {!full && (
+      <a href="/process" class="link">
+        Our Development Process
+      </a>
+    )}
+  </div>
+  <div class="steps">
+    {steps.map(([t, d], i) => (
+      <details name={full ? undefined : 'steps'} open={full || i === 0}>
+        <summary>
+          <span>{i + 1}</span>
+          {t}
+          <Plus />
+        </summary>
+        <p>{d}</p>
+      </details>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,19 @@
+---
+import Layout from '../components/Layout.astro'
+import Intro from '../components/Intro.astro'
+import IndustryGrid from '../components/Industries.astro'
+import Business from '../components/Business.astro'
+---
+
+<Layout
+  title="Industry Software Solutions"
+  description="Explore software opportunities in healthcare, education, retail, real estate, logistics, manufacturing, hospitality and professional services."
+>
+  <Intro
+    label="Industries"
+    heading="Software for Your Industry"
+    intro="A clinic booking and a warehouse receipt have different rules. Start with your sector to see how a product could fit your daily work."
+  />
+  <IndustryGrid full />
+  <Business />
+</Layout>

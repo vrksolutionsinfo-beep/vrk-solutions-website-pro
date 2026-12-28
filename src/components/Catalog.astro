@@ -1,0 +1,28 @@
+---
+import { services } from '../data/services'
+import Mockup from './Mockup.astro'
+---
+
+<section class="section tint" id="services">
+  <div class="wrap">
+    <div class="eyebrow">Our Services</div>
+    <h2>What We Build</h2>
+    <div class="catalog spaced">
+      {services.map(({ slug, Icon, title, summary }) => (
+        <article>
+          <div class="info">
+            <Icon size={32} stroke-width={1.75} />
+            <h3>{title}</h3>
+            <p>{summary}</p>
+            <a class="link" aria-label={'Explore Service – ' + title} href={'/services/' + slug}>
+              Explore Service
+            </a>
+          </div>
+          <div class="sample">
+            <Mockup slug={slug} />
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

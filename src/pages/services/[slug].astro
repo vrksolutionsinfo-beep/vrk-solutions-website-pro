@@ -1,0 +1,69 @@
+---
+import { Check } from '@lucide/astro'
+import { services, type Service } from '../../data/services'
+import { whatsapp } from '../../data/brand'
+import Layout from '../../components/Layout.astro'
+import Intro from '../../components/Intro.astro'
+import Mockup from '../../components/Mockup.astro'
+import WhatsApp from '../../components/WhatsApp.astro'
+import FAQ from '../../components/FAQ.astro'
+import Steps from '../../components/Steps.astro'
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { service: s } }))
+}
+interface Props {
+  service: Service
+}
+const { service: s } = Astro.props
+const text =
+  'Hello VRK Solutions,\n\nI am interested in your ' +
+  s.title +
+  ' services and would like to discuss my project requirements.'
+---
+
+<Layout
+  title={s.title + (s.slug === 'erp-systems' ? ' & ERP Software Development' : ' Services')}
+  description={s.meta}
+  service={s}
+>
+  <Intro label={s.title} heading={s.title} intro={s.summary} service>
+    <a class="btn actions" href={whatsapp(text)} target="_blank" rel="noopener noreferrer">
+      <WhatsApp /> Discuss on WhatsApp
+    </a>
+    <Mockup slot="art" slug={s.slug} />
+  </Intro>
+  <section class="wrap section split challenge">
+    <div>
+      <div class="eyebrow">Business challenge</div>
+      <h2>{s.challenge}</h2>
+    </div>
+    <p>{s.solution}</p>
+  </section>
+  <section class="tint section">
+    <div class="wrap">
+      <div class="eyebrow">Capabilities</div>
+      <h2>Features and Benefits</h2>
+      <div class="capabilities spaced">
+        {s.capabilities.map(([t, d]) => (
+          <article>
+            <Check />
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Steps />
+  <section class="toolbox">
+    <div class="wrap service-tech">
+      <h2>Technology Options</h2>
+      <div class="tags">
+        {s.tech.map((t) => (
+          <span>{t}</span>
+        ))}
+      </div>
+    </div>
+  </section>
+  <FAQ items={s.faq} />
+</Layout>

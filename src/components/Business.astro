@@ -1,0 +1,53 @@
+---
+import { Rocket, Store, BuildingComplex, Cloud, Check } from '@lucide/astro'
+import { audience } from '../data/content'
+import Mockup from './Mockup.astro'
+import { services } from '../data/services'
+const symbols = [Rocket, Store, BuildingComplex, Cloud]
+---
+
+<section class="section business">
+  <div class="wrap">
+    <div class="eyebrow">Business Solutions</div>
+    <h2>What Are You Working Toward?</h2>
+    <div class="goals spaced">
+      <div class="choices">
+        {audience.map(([type], i) => {
+          const ItemIcon = symbols[i]
+          return (
+            <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={'goal' + i}>
+              <ItemIcon />
+              {type}
+              <Check class="selected" size={19} />
+            </button>
+          )
+        })}
+      </div>
+      <div aria-live="polite">
+        {audience.map(([, t, d, n], i) => (
+          <div hidden={i !== 0} id={'goal' + i}>
+            <Mockup slug={services[n].slug} />
+            <div>
+              <h3>{t}</h3>
+              <p>{d}</p>
+              <a class="link" href={'/services/' + services[n].slug}>
+                {services[n].title}
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const options = document.querySelectorAll('.choices button')
+  for (const btn of options) {
+    btn.addEventListener('click', () =>
+      options.forEach((item) => {
+        item.setAttribute('aria-pressed', String(item === btn))
+        document.getElementById(item.getAttribute('aria-controls')!)!.hidden = item !== btn
+      }),
+    )
+  }
+</script>

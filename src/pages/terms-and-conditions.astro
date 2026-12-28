@@ -1,0 +1,51 @@
+---
+import Layout from '../components/Layout.astro'
+import Intro from '../components/Intro.astro'
+import { site } from '../data/brand'
+---
+
+<Layout
+  title="Terms and Conditions"
+  description="Terms for using the VRK Solutions website, preparing project enquiries, reviewing service descriptions and following third-party links."
+>
+  <Intro label="Terms and Conditions" heading="Terms and Conditions" />
+  <article class="wrap section legal">
+    <h2>Website use</h2>
+    <p>
+      These terms apply to this informational website operated by VRK Solutions in {site.location}. Use it
+      lawfully and avoid interfering with its operation or submitting harmful or unauthorized material.
+    </p>
+    <h2>Enquiries and project agreements</h2>
+    <p>
+      Service descriptions, technology options, industry examples and interface illustrations describe
+      possible solutions. The project planner records your preferences. Budget ranges and timelines are your
+      inputs and do not constitute a quotation, offer or commitment.
+    </p>
+    <p>
+      Sending an enquiry does not start a project. A separate written agreement sets out scope, fees, delivery
+      dates, intellectual property, support and any applicable warranties.
+    </p>
+    <h2>Content and intellectual property</h2>
+    <p>
+      The site’s branding, writing and artwork belong to VRK Solutions or their respective owners, subject to
+      applicable licences. Contact us before reproducing protected material for commercial use. Technology
+      names identify available tools and do not imply endorsement or partnership.
+    </p>
+    <h2>Third-party services</h2>
+    <p>
+      WhatsApp, email and telephone links open other services. Their terms, privacy practices and possible
+      network charges apply. Review your message before sending it. Our{' '}
+      <a href="/privacy-policy">privacy policy</a> explains how the project forms work.
+    </p>
+    <h2>Availability and responsibility</h2>
+    <p>
+      We may update or remove site information. We aim for accuracy and availability but cannot guarantee
+      uninterrupted access or that all information is current. Confirm important project decisions with us
+      directly. Nothing in these terms limits rights or liabilities that applicable law protects.
+    </p>
+    <h2>Questions</h2>
+    <p>
+      Contact <a href={'mailto:' + site.email}>{site.email}</a> about these terms or the use of this site.
+    </p>
+  </article>
+</Layout>

@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets'
+import stack from '../assets/platform.png'
+---
+
+<div class="stack">
+  <Image
+    src={stack}
+    widths={[420, 640, 840, 1050, 1362]}
+    sizes="(max-width: 760px) 100vw, (max-width: 1500px) 52vw, 780px"
+    quality={85}
+    alt="Desktop and mobile dashboards connected to code, cloud storage and a database"
+    loading="eager"
+    decoding="sync"
+    fetchpriority="high"
+  />
+</div>
+<script>
+  const art = document.querySelector<HTMLElement>('.stack')!
+  const region = art.closest('section')!
+  region.addEventListener('pointermove', (e) => {
+    if (!matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches) return
+    art.style.transform =
+      'translate3d(' +
+      (e.clientX / innerWidth - 0.5) * 16 +
+      'px,' +
+      (e.clientY / innerHeight - 0.5) * 12 +
+      'px,0)'
+  })
+  region.addEventListener('pointerleave', () => (art.style.transform = ''))
+</script>

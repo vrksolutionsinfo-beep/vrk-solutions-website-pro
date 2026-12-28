@@ -1,0 +1,352 @@
+---
+import {
+  ChevronLeft,
+  CalendarDays,
+  Check,
+  Package,
+  Users,
+  ChartNoAxesCombined,
+  Workflow,
+  ShoppingBag,
+  Box,
+  Search,
+} from '@lucide/astro'
+interface Props {
+  slug: string
+}
+const { slug } = Astro.props
+const flow = [
+  ['Request received', Check],
+  ['Manager review', Users],
+  ['Release order', Package],
+] as const
+---
+
+<div class={'demo ' + slug} aria-hidden="true">
+  {slug === 'mobile-app-development' ? (
+    <div class="phone screen">
+      <div class="notch"></div>
+      <ChevronLeft size={18} />
+      <b>Book a visit</b>
+      <div class="date">
+        <CalendarDays /> Choose a date
+      </div>
+      <div class="days">
+        {['M', 'T', 'W', 'T', 'F'].map((day, i) => (
+          <span>
+            {day}
+            <br />
+            {12 + i}
+          </span>
+        ))}
+      </div>
+      <small>Available times</small>
+      <div class="times">
+        <span>10:00</span>
+        <span>11:30</span>
+        <span>14:00</span>
+      </div>
+      <div class="confirm">Confirm booking</div>
+    </div>
+  ) : (
+    <div class="screen">
+      <div class="chrome">
+        <i></i>
+        <i></i>
+        <i></i>
+        <span></span>
+      </div>
+      {slug === 'web-development' ? (
+        <div class="shop">
+          <div>
+            <Box />
+            <strong>Studio</strong>
+            <Search size={15} />
+            <ShoppingBag size={15} />
+          </div>
+          <div class="poster">
+            <b>
+              Objects
+              <br /> in Motion.
+            </b>
+            <i></i>
+            <span>Explore collection</span>
+          </div>
+        </div>
+      ) : slug === 'saas-development' ? (
+        <div class="dash">
+          <div>
+            <ChartNoAxesCombined /> <strong>Workspace overview</strong>
+          </div>
+          <div class="chart">
+            <small>Activity</small>
+            <svg aria-hidden="true" viewBox="0 0 300 100" fill="none">
+              <path
+                d="M0 88Q18 87 35 66T70 61T105 52T140 47T180 39T220 31T260 24T300 6V100H0"
+                fill="#ff8c2728"
+              />
+              <path
+                d="M0 88Q18 87 35 66T70 61T105 52T140 47T180 39T220 31T260 24T300 6"
+                stroke="#ef5808"
+                stroke-width="3"
+              />
+            </svg>
+          </div>
+        </div>
+      ) : slug === 'erp-systems' ? (
+        <div class="dash">
+          <div>
+            <Package /> <strong>Inventory</strong>
+          </div>
+          {['Materials', 'Components', 'Finished goods'].map((text, i) => (
+            <div class="item">
+              <Box size={17} />
+              {text}
+              <span>{['In stock', 'Ordered', 'In stock'][i]}</span>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div class="dash">
+          <div>
+            <Workflow />
+            <strong>Purchase approvals</strong>
+          </div>
+          {flow.map(([text, Icon]) => (
+            <div class="flow">
+              <Icon size={16} />
+              {text}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  )}
+</div>
+<style>
+  .demo {
+    position: relative;
+    width: min(100%, 520px);
+    align-self: center;
+    justify-self: center;
+    perspective: 1200px;
+    container-type: inline-size;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+  }
+  .demo.mobile-app-development {
+    max-width: 410px;
+  }
+  .screen {
+    font:
+      540 3.7cqi/1.35 Inter,
+      sans-serif;
+    width: 90%;
+    color: var(--ink);
+    padding: 4cqi;
+    background: linear-gradient(128deg, #fff 45%, #fffaf5);
+    border-radius: 4cqi;
+    border: 1px solid #fff;
+    box-shadow:
+      0 0 0 0.24cqi #b33a071c,
+      inset 0 0.6cqi 0.5cqi #fff,
+      0 0.95cqi 0 #fbe5d5,
+      0 1.2cqi 0 #f4966073,
+      0 3.9cqi 8cqi -2cqi #9e471737;
+    transform: rotateY(-13deg) rotateX(6deg) rotateZ(-4deg);
+    transition: transform 0.55s cubic-bezier(0.2, 0.65, 0.2, 1);
+  }
+  .demo:hover .screen,
+  :global(article:hover) .screen {
+    transform: rotateY(3deg) rotateZ(-1deg) translateY(-2cqi);
+  }
+  .screen svg {
+    width: 1.32em;
+    height: auto;
+    color: var(--deep);
+  }
+  .chrome,
+  .dash > div,
+  .shop > div,
+  .date,
+  .days,
+  .times {
+    display: flex;
+    align-items: center;
+    gap: 2cqi;
+  }
+  .chrome {
+    padding-bottom: 3cqi;
+    gap: 1.25cqi;
+    border-bottom: 1px solid #f0ede9;
+    margin-bottom: 4cqi;
+  }
+  .chrome i {
+    width: 1.8cqi;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #ff812d;
+  }
+  .chrome i:nth-child(2) {
+    background: #ffbd76;
+  }
+  .chrome i:nth-child(3) {
+    background: #eadcd4;
+  }
+  .chrome span {
+    width: 51%;
+    height: 3.3cqi;
+    border-radius: 2cqi;
+    background: #f7f4f1;
+    margin-left: 11cqi;
+  }
+  strong {
+    margin-right: auto;
+  }
+  .poster {
+    margin-top: 3cqi;
+    position: relative;
+    overflow: hidden;
+    border-radius: 2.4cqi;
+    background: linear-gradient(124deg, #fff6e7, #ffb779);
+    flex-direction: column;
+    align-items: start !important;
+    padding: 7cqi 5.5cqi;
+  }
+  .poster b,
+  .phone b {
+    font:
+      800 6.4cqi/1.12 Manrope,
+      sans-serif;
+    letter-spacing: -0.04em;
+  }
+  .poster span {
+    margin-top: 3.5cqi;
+    font-size: 2.6cqi;
+  }
+  .poster i {
+    position: absolute;
+    right: 3%;
+    top: 5%;
+    width: 37cqi;
+    height: 37cqi;
+    transform: rotate(-34deg) skewX(12deg);
+    border-radius: 50%;
+    background: radial-gradient(
+      ellipse at 42% 35%,
+      #fffdf5 0%,
+      #ffb762 23%,
+      #ff6a00 36%,
+      #df4304 48%,
+      #ffac31 64%,
+      #fc5601 72%
+    );
+    box-shadow: -2cqi 4cqi 6cqi -2cqi #a1452163;
+    mask-image: radial-gradient(circle at 49% 48%, transparent 20%, black 21%);
+  }
+  .dash {
+    padding: 1cqi;
+  }
+  .dash .chart {
+    display: block;
+    margin-top: 4cqi;
+    padding: 3cqi;
+    background: repeating-linear-gradient(0deg, #ede9e5 0 1px, transparent 1px 8cqi);
+    border-radius: 2cqi;
+  }
+  .chart svg {
+    width: 100%;
+    display: block;
+  }
+  .item,
+  .flow {
+    padding: 2.65cqi;
+    border: 1px solid #f0e6df;
+    margin-top: 3cqi;
+    border-radius: 2cqi;
+    font-size: 3cqi;
+  }
+  .item span {
+    margin-left: auto;
+    background: var(--soft);
+    font-size: 2.5cqi;
+    font-weight: 670;
+    color: var(--hover);
+    padding: 0.7cqi 2.3cqi;
+    border-radius: 2cqi;
+  }
+  .flow {
+    justify-content: center;
+    width: 79%;
+    position: relative;
+    margin-inline: auto;
+  }
+  .flow + .flow:before {
+    content: '';
+    position: absolute;
+    height: 3.3cqi;
+    width: 1px;
+    background: var(--amber);
+    bottom: 100%;
+  }
+  .flow:nth-of-type(3) {
+    background: #fff0e5;
+    border-color: var(--primary);
+  }
+  .phone {
+    width: 55%;
+    border-radius: 8cqi;
+    padding: 3cqi 4.25cqi 6cqi;
+    transform: rotate(8deg);
+    box-shadow:
+      inset 0 0 0 0.6cqi #f0eeeb,
+      0 0 0 0.7cqi #38312c,
+      0 0 0 1cqi #d0ad94,
+      1cqi 0.2cqi 0 1cqi #ebd4bd,
+      2cqi 5cqi 9cqi #a14b242b;
+  }
+  .notch {
+    width: 33%;
+    height: 3.4cqi;
+    background: #24221f;
+    border-radius: 4cqi;
+    margin: auto;
+  }
+  .phone b {
+    display: block;
+    font-size: 5.5cqi;
+    margin: 3cqi 0 5cqi;
+  }
+  .phone small,
+  .date {
+    font-size: 3cqi;
+    color: var(--copy);
+  }
+  .days,
+  .times {
+    gap: 1.5cqi;
+    justify-content: space-between;
+    margin: 2.5cqi 0 5cqi;
+  }
+  .days span,
+  .times span {
+    padding: 1.8cqi;
+    background: #f6f4f2;
+    text-align: center;
+    border-radius: 1.75cqi;
+    font-size: 2.6cqi;
+  }
+  .days span:nth-child(2),
+  .times span:first-child,
+  .confirm {
+    background: var(--button);
+    color: white;
+  }
+  .confirm {
+    padding: 2.5cqi;
+    border-radius: 2cqi;
+    font-size: 3cqi;
+    text-align: center;
+  }
+</style>

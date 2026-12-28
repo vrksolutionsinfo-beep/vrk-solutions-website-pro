@@ -1,0 +1,335 @@
+---
+import { ChevronDown, Menu, X, Mail, Phone, MapPin } from '@lucide/astro'
+import { site, nav, phoneLabel, whatsapp } from '../data/brand'
+import { services, type Service } from '../data/services'
+import WhatsApp from './WhatsApp.astro'
+import '../styles/main.css'
+import headingFont from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url'
+import bodyFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url'
+interface Props {
+  title: string
+  description: string
+  service?: Service
+  error?: boolean
+}
+const { title, description, service, error } = Astro.props
+const path = Astro.url.pathname.replace(/(index)?[.]html$/, '').replace(/\/$/, '') || '/'
+const canonical = new URL(path, site.origin).href
+const org = {
+  '@type': 'Organization',
+  '@id': site.origin + '/#company',
+  name: site.name,
+  url: site.origin,
+  logo: site.origin + '/brand/icon-512.png',
+  telephone: site.phone,
+  email: site.email,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Kakinada',
+    addressRegion: 'Andhra Pradesh',
+    addressCountry: 'IN',
+  },
+}
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    org,
+    ...(service
+      ? [
+          {
+            '@type': 'Service',
+            name: service.title,
+            description: service.summary,
+            url: canonical,
+            provider: { '@id': org['@id'] },
+          },
+        ]
+      : []),
+  ],
+}
+const links = services.map((s) => [s.title, '/services/' + s.slug])
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>{title} | VRK Solutions</title>
+    <meta name="description" content={description} />
+    {error ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/brand/icon-48.png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/brand/icon-180.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title + ' | ' + site.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={site.origin + '/share.jpg'} />
+    <meta property="og:image:alt" content={site.name + ' – ' + site.tagline} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
+    {!error && <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />}
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">
+      Skip to content
+    </a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="/">
+          <img src="/brand/vrk-header.svg" width="158" height="26" alt="VRK Solutions home" />
+        </a>
+        <nav aria-label="Main" class="desktop">
+          {nav.map(([label, url]) =>
+            label === 'Services' ? (
+              <div class="dropdown">
+                <button
+                  type="button"
+                  id="servicesButton"
+                  aria-expanded="false"
+                  aria-controls="serviceLinks"
+                  class:list={[path.startsWith(url) && 'active']}
+                >
+                  Services <ChevronDown size={15} />
+                </button>
+                <div id="serviceLinks" inert>
+                  <div>
+                    <a href="/services">All Services</a>
+                    {services.map(({ title, Icon, slug }) => (
+                      <a href={'/services/' + slug} aria-current={path.endsWith(slug) ? 'page' : undefined}>
+                        <Icon size={19} />
+                        {title}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <a href={url} aria-current={path === url ? 'page' : undefined}>
+                {label}
+              </a>
+            ),
+          )}
+        </nav>
+        <a class="btn talk" href={whatsapp()} target="_blank" rel="noopener noreferrer">
+          <WhatsApp /> Let's Talk
+        </a>
+        <button
+          type="button"
+          id="open"
+          aria-label="Open navigation"
+          aria-controls="drawer"
+          aria-expanded="false"
+        >
+          <Menu />
+        </button>
+      </div>
+    </header>
+    <dialog id="drawer" aria-label="Mobile navigation">
+      <div class="drawer-head">
+        <img src="/brand/vrk-header.svg" width="134" height="22" alt="VRK Solutions" />
+        <button type="button" id="close" aria-label="Close navigation">
+          <X />
+        </button>
+      </div>
+      <nav aria-label="Mobile">
+        {nav.map(([label, url]) =>
+          label === 'Services' ? (
+            <details open={path.startsWith(url)}>
+              <summary>
+                Services <ChevronDown />
+              </summary>
+              {[['All Services', url], ...links].map(([l, u]) => (
+                <a href={u} aria-current={path === u ? 'page' : undefined}>
+                  {l}
+                </a>
+              ))}
+            </details>
+          ) : (
+            <a href={url} aria-current={path === url ? 'page' : undefined}>
+              {label}
+            </a>
+          ),
+        )}
+        <a href="/process">Development Process</a>
+      </nav>
+      <a class="btn" href={whatsapp()} target="_blank" rel="noopener noreferrer">
+        <WhatsApp /> Chat on WhatsApp
+      </a>
+    </dialog>
+    <main id="main">
+      <slot />
+    </main>
+    {!error && path !== '/contact' && (
+      <section class="closing">
+        <div class="wrap">
+          <h2>
+            Have an Idea? <br />
+            <span class="gradient">Let's Turn It Into Reality.</span>
+          </h2>
+          <div class="actions">
+            <a class="btn" href={whatsapp()} target="_blank" rel="noopener noreferrer">
+              <WhatsApp /> Chat on WhatsApp
+            </a>
+            <a href={'tel:' + site.phone}>
+              <Phone size={19} /> {phoneLabel}
+            </a>
+            <a href={'mailto:' + site.email}>
+              <Mail size={19} /> {site.email}
+            </a>
+          </div>
+        </div>
+      </section>
+    )}
+    <footer>
+      <div class="wrap">
+        <div class="footgrid">
+          <div>
+            <a href="/" class="brand">
+              <img src="/brand/vrk-dark.svg" width="202" height="28" alt="VRK Solutions home" />
+            </a>
+            <p>{site.motto} We build websites, apps and business software from Kakinada, India.</p>
+          </div>
+          <div>
+            <strong>Quick links</strong>
+            {nav.slice(1).map(([l, u]) => (
+              <a href={u}>{l}</a>
+            ))}
+            <a href="/process">Development Process</a>
+            <a href="/#planner">Project Planner</a>
+          </div>
+          <div>
+            <strong>Services</strong>
+            {links.map(([l, u]) => (
+              <a href={u}>{l}</a>
+            ))}
+          </div>
+          <div>
+            <strong>Contact</strong>
+            <a href={'tel:' + site.phone}>
+              <Phone />
+              {phoneLabel}
+            </a>
+            <a href={'mailto:' + site.email}>
+              <Mail />
+              {site.email}
+            </a>
+            <span>
+              <MapPin />
+              {site.location}
+            </span>
+          </div>
+        </div>
+        <div class="copyright">
+          <span>
+            © <span id="year">{new Date().getFullYear()}</span> VRK Solutions. All rights reserved.
+          </span>
+          <a href="/privacy-policy">Privacy Policy</a>
+          <a href="/terms-and-conditions">Terms and Conditions</a>
+          <a href="#top">Back to top</a>
+        </div>
+      </div>
+    </footer>
+    <a
+      class="float"
+      aria-label="Chat with VRK Solutions on WhatsApp"
+      href={whatsapp()}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <WhatsApp />
+    </a>
+    <script>
+      const header = document.querySelector('header')!
+      const menu = document.querySelector<HTMLElement>('#serviceLinks')!
+      const trigger = document.querySelector<HTMLButtonElement>('#servicesButton')!
+      const drop = trigger.parentElement!
+      const toggle = (open: boolean) => {
+        menu.inert = !open
+        trigger.setAttribute('aria-expanded', String(open))
+      }
+      trigger.onclick = () => toggle(menu.inert)
+      drop.addEventListener('focusout', (e) => {
+        if (!drop.contains(e.relatedTarget as Node)) toggle(false)
+      })
+      document.addEventListener('click', (e) => {
+        if (!drop.contains(e.target as Node)) toggle(false)
+      })
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !menu.inert) {
+          toggle(false)
+          trigger.focus()
+        }
+        if (e.key === 'ArrowDown' && e.target === trigger) {
+          e.preventDefault()
+          toggle(true)
+          menu.querySelector('a')?.focus()
+        }
+      })
+      const drawer = document.querySelector<HTMLDialogElement>('#drawer')!
+      const open = document.querySelector<HTMLButtonElement>('#open')!
+      open.onclick = () => {
+        drawer.showModal()
+        open.setAttribute('aria-expanded', 'true')
+      }
+      drawer.onclose = () => open.setAttribute('aria-expanded', 'false')
+      document.querySelector<HTMLButtonElement>('#close')!.onclick = () => drawer.close()
+      drawer.onclick = (e) => {
+        if (e.target === drawer && e.clientX < drawer.getBoundingClientRect().left) drawer.close()
+      }
+      matchMedia('(min-width: 1001px)').onchange = (e) => {
+        if (e.matches) drawer.close()
+      }
+      document.querySelector('#year')!.textContent = String(new Date().getFullYear())
+      const chat = document.querySelector<HTMLElement>('.float')!
+      function update() {
+        header.classList.toggle('scrolled', scrollY > 12)
+        const box = chat.getBoundingClientRect()
+        const areas =
+          'form,footer,.actions,button,a,summary,.rail,h1,h2,h3,p,.tech-row,.sectors,.steps,.reasons,li,.legal,.channels,.tags,.catalog,.choices'
+        const overlaps = [
+          [0, 0],
+          [-0.4, -0.32],
+          [-0.4, 0.32],
+          [0.38, 0.32],
+          [0.38, -0.32],
+        ].some(([dx, dy]) =>
+          document
+            .elementsFromPoint(box.x + box.width * (0.5 + dx), box.y + box.height * (0.5 + dy))
+            .some((el) => !chat.contains(el) && el.closest(areas)),
+        )
+        chat.classList.toggle('away', overlaps)
+      }
+      let pending = false
+      function schedule() {
+        if (!pending) {
+          pending = true
+          requestAnimationFrame(() => {
+            pending = false
+            update()
+          })
+        }
+      }
+      for (const event of ['scroll', 'resize', 'focusin', 'load'])
+        window.addEventListener(event, schedule, { passive: true })
+      new ResizeObserver(schedule).observe(document.body)
+      update()
+      const observer = new IntersectionObserver((entries) =>
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('seen')
+            observer.unobserve(entry.target)
+          }
+        }),
+      )
+      document.querySelectorAll('main section:not(:first-child) h2').forEach((el) => {
+        observer.observe(el)
+      })
+    </script>
+  </body>
+</html>

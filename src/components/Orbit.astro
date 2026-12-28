@@ -1,0 +1,148 @@
+---
+import {
+  type Blocks,
+  Cloud,
+  CodeXml,
+  Database,
+  Smartphone,
+  Mail,
+  MessagesSquare,
+  Phone,
+  MapPin,
+  BriefcaseBusiness,
+  HeartPulse,
+  GraduationCap,
+  ShoppingBag,
+  Truck,
+  PenTool,
+  ClipboardCheck,
+  Rocket,
+  Layers,
+  Settings,
+  Lightbulb,
+  Search,
+  Globe,
+  ShieldCheck,
+  FileText,
+  KeyRound,
+  Lock,
+  BookOpen,
+  ScrollText,
+  Scale,
+  Signature,
+  FileCheck,
+  Box,
+} from '@lucide/astro'
+const sets: Record<string, (typeof Blocks)[]> = {
+  About: [Lightbulb, CodeXml, Settings, MessagesSquare, Rocket],
+  Technologies: [Layers, Database, Smartphone, CodeXml, Cloud],
+  Industries: [BriefcaseBusiness, HeartPulse, GraduationCap, Truck, ShoppingBag],
+  'Development Process': [Rocket, PenTool, CodeXml, ClipboardCheck, Lightbulb],
+  Contact: [MessagesSquare, Phone, Mail, MapPin, Globe],
+  'Privacy Policy': [ShieldCheck, KeyRound, Lock, FileText, Globe],
+  'Terms and Conditions': [ScrollText, Signature, Scale, BookOpen, FileCheck],
+  '404': [Search, Globe, CodeXml, Box, FileText],
+}
+const { label } = Astro.props
+const icons = sets[label] || sets['Technologies']
+---
+
+<div class="orbit" aria-hidden="true">
+  <div class="arc"></div>
+  <div class="arc"></div>
+  {icons.map((Icon, i) => (
+    <div class="tile">
+      {label === 'About' && !i ? <img src="/brand/monogram.svg" alt="" /> : <Icon stroke-width={1.75} />}
+    </div>
+  ))}
+</div>
+<style>
+  .orbit {
+    width: min(100%, 480px);
+    justify-self: center;
+    position: relative;
+    aspect-ratio: 1.55;
+    container-type: inline-size;
+    isolation: isolate;
+  }
+  .arc {
+    position: absolute;
+    inset: 17% 2%;
+    border: 1px dashed #fca55e;
+    border-radius: 100%;
+    transform: rotate(-18deg);
+  }
+  .arc + .arc {
+    transform: rotate(24deg);
+    border-style: solid;
+    border-color: #f9cba5;
+  }
+  .tile {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    width: 15%;
+    aspect-ratio: 1;
+    border-radius: 26%;
+    color: var(--deep);
+    background: linear-gradient(150deg, #fff, #fffdfa);
+    border: 1px solid #ffede0;
+    box-shadow:
+      inset 1px 1px 1px white,
+      0 1cqw 0 #f5dcc655,
+      0 3cqw 5cqw -2cqw #94300740;
+    transition: translate 0.45s;
+  }
+  .tile svg {
+    width: 47%;
+    height: auto;
+  }
+  .tile:nth-child(3) {
+    left: 34%;
+    top: 22%;
+    width: 34%;
+    background: linear-gradient(142deg, #ffc778, #ff781a 45%, #ed520a);
+    box-shadow:
+      inset 0 0 1.6cqw #fff8,
+      0 1.5cqw 0 #ed5a0d,
+      0 2cqw 0.3cqw #fbb47a,
+      0 6cqw 8cqw -2cqw #ed5a0d54;
+    transform: rotate(-10deg);
+    color: white;
+  }
+  .tile:nth-child(3):has(img) {
+    background: white;
+    box-shadow:
+      0 1.4cqw 0 #ffdcc2,
+      0 5cqw 9cqw -2cqw #d9501840;
+  }
+  .tile img {
+    width: 78%;
+  }
+  .tile:nth-child(4) {
+    left: 4%;
+    top: 7%;
+    transform: rotate(-12deg);
+  }
+  .tile:nth-child(5) {
+    right: 10%;
+    top: 2%;
+    transform: rotate(10deg);
+  }
+  .tile:nth-child(6) {
+    left: 11%;
+    bottom: 6%;
+    transform: rotate(8deg);
+  }
+  .tile:last-child {
+    right: 3%;
+    bottom: 7%;
+    transform: rotate(-7deg);
+  }
+  .orbit:hover .tile:nth-child(odd) {
+    translate: 0 -6px;
+  }
+  .orbit:hover .tile:nth-child(even) {
+    translate: 0 5px;
+  }
+</style>

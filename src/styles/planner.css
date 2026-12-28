@@ -1,0 +1,258 @@
+#planner {
+  background: radial-gradient(ellipse 45% 70% at 75% 52%, #ffe4ca, transparent), var(--warm);
+  border-top: 1px solid #f2e5dc;
+}
+#planner.direct {
+  background: white;
+  border: 0;
+}
+.plan.split {
+  align-items: start;
+  grid-template-columns: 0.78fr 1.22fr;
+}
+.plan > div:first-child {
+  position: sticky;
+  top: calc(var(--head) + 38px);
+  padding-top: 15px;
+}
+#brief {
+  background: white;
+  min-width: 0;
+  border-radius: 20px;
+  border: 1px solid #eee3d9;
+  padding: clamp(24px, 3.1vw, 48px);
+  box-shadow: var(--shadow);
+}
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: var(--hover);
+  font-size: 0.91rem;
+  margin-bottom: 18px;
+  font-weight: 660;
+}
+progress {
+  appearance: none;
+  accent-color: var(--deep);
+  background: var(--soft);
+  height: 6px;
+  flex: 1;
+  min-width: 40px;
+  border-radius: 15px;
+  border: none;
+  overflow: hidden;
+}
+progress::-webkit-progress-bar {
+  background: #ffebd7;
+}
+progress::-webkit-progress-value {
+  background: linear-gradient(100deg, var(--primary), var(--deep));
+  border-radius: 10px;
+}
+progress::-moz-progress-bar {
+  background: var(--deep);
+}
+.fields {
+  display: grid;
+  gap: 20px;
+  margin: 26px 0;
+}
+.fields.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.field {
+  min-width: 0;
+}
+.wide {
+  grid-column: 1/-1;
+}
+label,
+legend,
+dt {
+  font-size: 0.93rem;
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+small {
+  color: var(--copy);
+  font-size: 0.85rem;
+  font-weight: 430;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  background: white;
+  color: var(--ink);
+  border: 1px solid #928f8c;
+  border-radius: 10px;
+  padding: 13px 15px;
+  line-height: 1.45;
+  transition:
+    border 0.15s,
+    box-shadow 0.15s;
+}
+::placeholder {
+  color: #636a78;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--deep);
+  outline: 2px solid var(--hover);
+  outline-offset: 1px;
+  box-shadow: 0 0 0 6px var(--soft);
+}
+.select {
+  position: relative;
+}
+.select:after {
+  content: '';
+  position: absolute;
+  right: 21px;
+  width: 7px;
+  height: 7px;
+  border: solid var(--copy);
+  border-width: 0 2px 2px 0;
+  top: 40%;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+select {
+  appearance: none;
+  padding-right: 40px;
+  text-overflow: ellipsis;
+}
+textarea {
+  display: block;
+  resize: vertical;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+fieldset label {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 10px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  gap: 9px;
+  margin: 0;
+  cursor: pointer;
+  font-weight: 480;
+}
+fieldset label:has(:checked) {
+  background: var(--soft);
+  border-color: var(--deep);
+}
+input[type='checkbox'] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--button);
+  margin: 0;
+}
+.form-buttons {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 24px 0 15px;
+}
+.back {
+  min-height: 45px;
+  margin-right: auto;
+  font-weight: 640;
+  color: var(--hover);
+}
+.error,
+#errors {
+  color: #a51920;
+  font-size: 0.9rem;
+}
+[aria-invalid='true'] {
+  border-color: #a51920;
+}
+#errors {
+  background: #fff3f3;
+  border-left: 3px solid #a51920;
+  margin-bottom: 25px;
+  padding: 16px;
+}
+#errors a {
+  display: block;
+  text-decoration: underline;
+  padding: 6px 0;
+}
+small a {
+  color: var(--hover);
+  text-decoration: underline;
+}
+dt {
+  margin: 14px 0 0;
+  color: var(--copy);
+}
+dd {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.channels {
+  margin-top: 25px;
+}
+.channels > * {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.channels svg {
+  width: 21px;
+  color: var(--deep);
+}
+.channels a:hover {
+  color: var(--hover);
+}
+@media (max-width: 1040px) {
+  .fields.two {
+    grid-template-columns: 1fr;
+  }
+  fieldset {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .plan.split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plan > div:first-child {
+    position: static;
+    padding-top: 0;
+  }
+  #brief {
+    padding: 20px;
+  }
+  .form-buttons {
+    gap: 10px;
+  }
+  .form-buttons .btn {
+    padding-inline: 14px;
+  }
+  input,
+  select,
+  textarea {
+    padding-left: 11px;
+  }
+}

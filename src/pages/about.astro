@@ -1,0 +1,51 @@
+---
+import Layout from '../components/Layout.astro'
+import Intro from '../components/Intro.astro'
+import Overview from '../components/Overview.astro'
+import Why from '../components/Why.astro'
+import Business from '../components/Business.astro'
+import { site, whatsapp } from '../data/brand'
+import WhatsApp from '../components/WhatsApp.astro'
+---
+
+<Layout
+  title="About Our Software Company in Kakinada"
+  description="Learn how VRK Solutions approaches software quality, business transformation and long-term collaboration from Kakinada, Andhra Pradesh."
+>
+  <Intro
+    label="About"
+    heading={site.motto.slice(0, -1)}
+    intro="At VRK Solutions, we work with the people closest to a problem to understand what better software should change."
+  >
+    <a class="btn actions" href={whatsapp()} target="_blank" rel="noopener noreferrer">
+      <WhatsApp /> Request a Consultation
+    </a>
+  </Intro>
+  <Overview about />
+  <section class="section principles">
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow">Our Vision</div>
+        <h2>Technology That Grows With Your Business</h2>
+        <p>
+          We want smaller businesses to have access to dependable digital tools and established teams to
+          improve their systems without disrupting the work that already goes well.
+        </p>
+      </div>
+      <div>
+        <div class="eyebrow">Our Values</div>
+        <h2>Innovation With a Purpose</h2>
+        <p>
+          We test ideas early and check quality and reliability before release. Customer satisfaction means
+          the team using the product can do its job with less friction.
+        </p>
+        <p>
+          Scalability, business growth and long-term partnerships guide the decisions we make about
+          architecture and support.
+        </p>
+      </div>
+    </div>
+  </section>
+  <Why />
+  <Business />
+</Layout>

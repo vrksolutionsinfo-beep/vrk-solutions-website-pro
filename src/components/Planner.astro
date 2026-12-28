@@ -1,0 +1,305 @@
+---
+import { services } from '../data/services'
+import { site, phoneLabel, whatsapp } from '../data/brand'
+import { MapPin, Phone, Mail } from '@lucide/astro'
+import WhatsApp from './WhatsApp.astro'
+const { contact = false } = Astro.props
+const fields = [
+  { label: 'Required service', options: [...services.map((s) => s.title), 'Help me choose'] },
+  ...(contact
+    ? []
+    : [
+        {
+          label: 'Business type',
+          options: ['Startup', 'Small business', 'Enterprise', 'Nonprofit', 'Individual', 'Other'],
+        },
+      ]),
+  { label: 'Project requirements', long: true },
+  ...(contact
+    ? []
+    : [
+        {
+          label: 'Required features',
+          checks: [
+            'User accounts',
+            'Payments',
+            'Reporting',
+            'Notifications',
+            'API integrations',
+            'Other / undecided',
+          ],
+        },
+      ]),
+  {
+    label: 'Approximate budget',
+    optional: contact,
+    options: [
+      'Under ₹50,000',
+      '₹50,000 – ₹1 lakh',
+      '₹1 – 5 lakh',
+      '₹5 – 10 lakh',
+      'Above ₹10 lakh',
+      'Discuss in another currency',
+      'Not decided',
+    ],
+  },
+  {
+    label: 'Preferred timeline',
+    optional: contact,
+    options: ['Within 1 month', '1 – 3 months', '3 – 6 months', 'More than 6 months', 'Flexible'],
+  },
+  { label: 'Full name', auto: 'name' },
+  { label: 'Company name', auto: 'organization', optional: !contact },
+  { label: 'Email or phone', optional: true, auto: 'on' },
+]
+const stages = contact
+  ? [{ title: 'Project requirements', fields: [...fields.slice(-3), ...fields.slice(0, -3)] }]
+  : [
+      { title: 'What would you like to build?', fields: fields.slice(0, 2) },
+      { title: 'Describe your project', fields: fields.slice(2, 4) },
+      { title: 'Budget and timeline', fields: fields.slice(4, 6) },
+      { title: 'Your details', fields: fields.slice(6) },
+    ]
+---
+
+<section id="planner" class:list={['section', contact && 'direct']}>
+  <div class="wrap split plan">
+    <div>
+      <div class="eyebrow">{contact ? 'Contact VRK Solutions' : 'Project Planner'}</div>
+      <h2>{contact ? 'Get in Touch' : 'Start Your Project'}</h2>
+      <p>
+        {contact
+          ? 'Contact us directly or prepare a project brief. You can review and edit your details before opening WhatsApp.'
+          : 'Create a brief in four steps. Review your requirements, then discuss scope and pricing with us on WhatsApp.'}
+      </p>
+      {contact && (
+        <div class="channels">
+          <a href={'tel:' + site.phone}>
+            <Phone />
+            {phoneLabel}
+          </a>
+          <a href={'mailto:' + site.email}>
+            <Mail />
+            {site.email}
+          </a>
+          <span>
+            <MapPin />
+            {site.location}
+          </span>
+        </div>
+      )}
+      <a class="link" href={whatsapp()} target="_blank" rel="noopener noreferrer">
+        <WhatsApp /> Chat on WhatsApp
+      </a>
+    </div>
+    <noscript>Enable JavaScript to prepare a brief or use the direct WhatsApp link.</noscript>
+    <form id="brief" novalidate hidden>
+      <div id="errors" tabindex="-1" role="alert" hidden></div>
+      {stages.map(({ title, fields }, index) => (
+        <div data-step hidden={index !== 0}>
+          {!contact && (
+            <div class="progress">
+              Step {index + 1} of 4 <progress max="4" value={index + 1} aria-label="Project brief progress" />
+            </div>
+          )}
+          <h3 tabindex="-1">{title}</h3>
+          <div class:list={['fields', contact && 'two']}>
+            {fields.map(({ label, optional = false, options, long, checks, auto }) => {
+              const id = label.replaceAll(' ', '-')
+              const props = { id, name: label, required: !optional, 'aria-describedby': id + '-error' }
+              return (
+                <div
+                  class:list={[
+                    'field',
+                    (long || label === 'Email or phone' || label === 'Required service') && 'wide',
+                  ]}
+                >
+                  {checks ? (
+                    <fieldset id={id} aria-describedby={id + '-error'}>
+                      <legend>
+                        {label} <small>(choose at least one)</small>
+                      </legend>
+                      {checks.map((item) => (
+                        <label>
+                          <input type="checkbox" name={label} value={item} />
+                          {item}
+                        </label>
+                      ))}
+                    </fieldset>
+                  ) : (
+                    <>
+                      <label for={id}>
+                        {label} {optional && <small>(optional)</small>}
+                      </label>
+                      {options ? (
+                        <div class="select">
+                          <select {...props}>
+                            <option value="">Select an option</option>
+                            {options.map((item) => (
+                              <option>{item}</option>
+                            ))}
+                          </select>
+                        </div>
+                      ) : long ? (
+                        <textarea
+                          {...props}
+                          rows="4"
+                          maxlength="600"
+                          placeholder="What should the software help you or your customers do?"
+                        ></textarea>
+                      ) : (
+                        <input
+                          {...props}
+                          autocomplete={auto}
+                          type="text"
+                          maxlength="100"
+                          placeholder={label === 'Company name' ? 'Company or independent' : undefined}
+                        />
+                      )}
+                    </>
+                  )}
+                  <span class="error" id={id + '-error'}></span>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      ))}
+      <div data-step hidden>
+        <h3 tabindex="-1">Review your project</h3>
+        <dl></dl>
+        <p>
+          Opening WhatsApp shares this draft with WhatsApp. Tap Send there to deliver it to VRK Solutions.
+        </p>
+      </div>
+      <div class="form-buttons">
+        <button type="button" class="back" hidden>
+          Back
+        </button>
+        <button type="submit" class="btn">
+          <span>Continue</span>
+        </button>
+        <a class="btn" href={whatsapp()} id="send" hidden target="_blank" rel="noopener noreferrer">
+          Discuss My Project on WhatsApp <WhatsApp />
+        </a>
+      </div>
+      <small>
+        Omit sensitive information. <a href="/privacy-policy">Privacy Policy</a>
+      </small>
+    </form>
+  </div>
+</section>
+<script>
+  import { whatsapp } from '../data/brand'
+  const form = document.querySelector<HTMLFormElement>('#brief')!
+  const steps = Array.from(form.querySelectorAll<HTMLElement>('[data-step]'))
+  const review = steps.length - 1
+  const back = form.querySelector<HTMLButtonElement>('.back')!
+  const submit = form.querySelector<HTMLButtonElement>('[type=submit]')!
+  const send = form.querySelector<HTMLAnchorElement>('#send')!
+  const errors = form.querySelector<HTMLElement>('#errors')!
+  let current = 0
+  function show(index: number) {
+    current = index
+    steps.forEach((el, i) => {
+      el.hidden = i !== index
+    })
+    errors.hidden = true
+    back.hidden = index === 0
+    back.textContent = index === review ? 'Edit details' : 'Back'
+    submit.hidden = index === review
+    send.hidden = index !== review
+    submit.querySelector('span')!.textContent = index === review - 1 ? 'Review project' : 'Continue'
+    if (!form.hidden) {
+      steps[index].querySelector('h3')!.focus({ preventScroll: true })
+      form.scrollIntoView({ block: 'start', behavior: 'instant' })
+    }
+    form.hidden = false
+  }
+  back.onclick = () => show(current - 1)
+  function validate(field: HTMLElement) {
+    const control = field.querySelector<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(
+      'input,textarea,select',
+    )!
+    const value = control.value.trim()
+    let error = ''
+    if (control.type === 'checkbox') {
+      if (!field.querySelector(':checked')) error = 'Select at least one feature or Other / undecided.'
+    } else if (control.required && !value)
+      error =
+        'Please ' +
+        (control.tagName === 'SELECT' ? 'select a ' : 'enter your ') +
+        control.name.toLowerCase() +
+        '.'
+    else if (
+      control.name === 'Email or phone' &&
+      value &&
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) &&
+      !(/^\+?[\d ()-]+$/.test(value) && /^\d{7,15}$/.test(value.replace(/\D/g, '')))
+    )
+      error = 'Enter a valid email or phone number with 7 to 15 digits.'
+    else if (control.name === 'Full name' && !/\p{L}/u.test(value)) error = 'Enter your name using letters.'
+    else if (control.name === 'Project requirements' && value.length < 10)
+      error = 'Describe your project in at least 10 characters.'
+    field.querySelector('.error')!.textContent = error
+    const target = field.querySelector('fieldset') || control
+    target.setAttribute('aria-invalid', String(!!error))
+    return { error, target }
+  }
+  function check() {
+    errors.replaceChildren()
+    const invalid = Array.from(steps[current].querySelectorAll<HTMLElement>('.field'))
+      .map(validate)
+      .filter((x) => x.error)
+    errors.hidden = !invalid.length
+    if (!errors.hidden) {
+      errors.append('Please check the following fields.')
+      for (const { error, target } of invalid) {
+        const link = document.createElement('a')
+        link.href = '#' + target.id
+        link.textContent = error
+        link.onclick = (e) => {
+          e.preventDefault()
+          ;(target.querySelector('input') || target).focus()
+        }
+        errors.append(link)
+      }
+    }
+    return errors.hidden
+  }
+  form.oninput = (e) => {
+    if (!errors.hidden) check()
+    else {
+      const field = (e.target as HTMLElement).closest<HTMLElement>('.field')
+      if (field?.querySelector('[aria-invalid=true]')) validate(field)
+    }
+  }
+  form.onsubmit = (event) => {
+    event.preventDefault()
+    if (current === review) return
+    if (!check()) {
+      errors.focus()
+      return
+    }
+    if (current + 1 === review) {
+      const data = new FormData(form)
+      const list = form.querySelector('dl')!
+      list.replaceChildren()
+      const lines = ['Hello VRK Solutions,', '', 'I would like to discuss a new project.', '']
+      for (const name of new Set(data.keys())) {
+        const value = data.getAll(name).join(', ').trim()
+        if (!value) continue
+        const key = document.createElement('dt'),
+          description = document.createElement('dd')
+        key.textContent = name
+        description.textContent = value
+        list.append(key, description)
+        lines.push(name + ': ' + value)
+      }
+      lines.push('', 'Please let me know the next steps.')
+      send.href = whatsapp(lines.join('\n'))
+    }
+    show(current + 1)
+  }
+  show(0)
+</script>

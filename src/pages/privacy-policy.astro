@@ -1,0 +1,50 @@
+---
+import Layout from '../components/Layout.astro'
+import Intro from '../components/Intro.astro'
+import { site } from '../data/brand'
+---
+
+<Layout
+  title="Privacy Policy"
+  description="How VRK Solutions handles project briefs, WhatsApp links, direct enquiries and technical information when you visit this website."
+>
+  <Intro label="Privacy Policy" heading="Privacy Policy" />
+  <article class="wrap section legal">
+    <h2>Using this website</h2>
+    <p>
+      VRK Solutions in {site.location} provides this site to describe our services and help you contact us. We
+      do not set advertising cookies or use third-party analytics. Our hosting provider may process technical
+      records such as IP address, browser information, requested paths and times to deliver and protect the
+      site.
+    </p>
+    <h2>Project forms and WhatsApp</h2>
+    <p>
+      Form entries stay in your browser while you fill in and review a brief. The site does not submit them to
+      a VRK database. Opening the WhatsApp link places the details in a URL and shares them with WhatsApp,
+      even if you later decide not to send the message. That URL may remain in your browser history. See the{' '}
+      <a href="https://www.whatsapp.com/legal/privacy-policy" rel="noreferrer">
+        WhatsApp privacy policy
+      </a>
+      .
+    </p>
+    <p>
+      We receive your brief when you send it. Avoid including passwords, payment details, patient records,
+      confidential documents or information about other people. You can contact us directly instead.
+    </p>
+    <h2>Handling enquiries</h2>
+    <p>
+      If you contact us by phone, email or WhatsApp, we use the information you provide to respond, assess
+      requirements, prepare proposals and manage our relationship with you. Communication providers may
+      process that information under their own policies. We may also disclose it where required by law.
+    </p>
+    <h2>Retention and your choices</h2>
+    <p>
+      We aim to keep enquiry information only while needed for these purposes and any applicable legal
+      obligations. You may ask to access, correct or delete your information, withdraw permission for
+      follow-up or raise a privacy concern by emailing <a href={'mailto:' + site.email}>{site.email}</a>. We
+      may need to verify your identity to act on a request.
+    </p>
+    <h2>Changes</h2>
+    <p>We will publish updates here if the way this site handles information changes.</p>
+  </article>
+</Layout>

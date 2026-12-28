@@ -1,0 +1,66 @@
+---
+import { Rocket, Layers } from '@lucide/astro'
+import Catalog from '../components/Catalog.astro'
+import Business from '../components/Business.astro'
+import Why from '../components/Why.astro'
+import Industries from '../components/Industries.astro'
+import Steps from '../components/Steps.astro'
+import Technology from '../components/Technology.astro'
+import Planner from '../components/Planner.astro'
+import FAQ from '../components/FAQ.astro'
+import Layout from '../components/Layout.astro'
+import Stack from '../components/Stack.astro'
+import { site } from '../data/brand'
+import { services } from '../data/services'
+import Overview from '../components/Overview.astro'
+---
+
+<Layout
+  title="Software Development Company in Kakinada"
+  description="VRK Solutions builds custom websites, Android and iOS apps, SaaS platforms and ERP software for startups and businesses in India and worldwide."
+>
+  <section class="hero">
+    <div class="wrap stage">
+      <div class="hero-copy">
+        <div class="eyebrow">{site.tagline.slice(0, -1)}</div>
+        <h1>
+          We Build Technology
+          <br /> That Moves
+          <br /> <span class="gradient">Businesses Forward.</span>
+        </h1>
+        <p>
+          Transform your ideas into powerful websites, mobile applications, SaaS platforms and intelligent
+          enterprise software designed for your business.
+        </p>
+        <div class="actions">
+          <a href="#planner" class="btn">
+            <Rocket size={19} /> Start Your Project
+          </a>
+          <a class="btn outline" href="#services">
+            <Layers size={20} /> Explore Our Services
+          </a>
+        </div>
+      </div>
+      <Stack />
+    </div>
+    <nav aria-label="Explore services" class="wrap rail">
+      {services.map(({ title, slug, Icon }) => (
+        <a href={'/services/' + slug}>
+          <div class="rail-icon">
+            <Icon stroke-width={1.8} />
+          </div>
+          <span>{title}</span>
+        </a>
+      ))}
+    </nav>
+  </section>
+  <Overview />
+  <Catalog />
+  <Business />
+  <Why />
+  <Industries />
+  <Steps />
+  <Technology />
+  <Planner />
+  <FAQ />
+</Layout>

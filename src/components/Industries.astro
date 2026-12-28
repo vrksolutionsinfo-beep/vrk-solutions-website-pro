@@ -1,0 +1,28 @@
+---
+import { sectors } from '../data/content'
+const full = Astro.props.full
+---
+
+<section class="section industry">
+  <div class="wrap industry-inner">
+    <div class="industry-copy">
+      <div class="eyebrow">Industries</div>
+      <h2>{full ? 'Where Software Can Help' : 'Industries We Serve'}</h2>
+      <p>Explore potential solutions for your industry.</p>
+    </div>
+    <div class="sectors">
+      {sectors.map(([Icon, t, d, slug]) => (
+        <a href={'/services/' + slug}>
+          <Icon />
+          <h3>{t}</h3>
+          <p>{d}</p>
+        </a>
+      ))}
+    </div>
+    {!full && (
+      <a class="link" href="/industries">
+        Explore Industries
+      </a>
+    )}
+  </div>
+</section>

@@ -1,0 +1,25 @@
+---
+import Layout from '../components/Layout.astro'
+import Intro from '../components/Intro.astro'
+import Technology from '../components/Technology.astro'
+---
+
+<Layout
+  title="Technologies for Web, Mobile and Cloud Platforms"
+  description="Review frontend, backend, database, mobile, cloud and security options for your software, and how VRK Solutions chooses a stack."
+>
+  <Intro
+    label="Technologies"
+    heading="Our Technology Stack"
+    intro="The best choice depends on what you’re building and who will maintain it. We weigh speed, privacy, integration requirements and running costs together."
+  />
+  <section class="section wrap split">
+    <h2>How We Chose the Stack for This Site</h2>
+    <p>
+      Visitors need fast pages and a direct path to a conversation. Astro generates the pages ahead of time.
+      TypeScript handles the planner in your browser, and a WhatsApp link carries your reviewed brief. The
+      site needs no customer database.
+    </p>
+  </section>
+  <Technology full />
+</Layout>

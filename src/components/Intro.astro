@@ -1,0 +1,40 @@
+---
+import Orbit from './Orbit.astro'
+import { ChevronRight } from '@lucide/astro'
+interface Props {
+  label: string
+  heading: string
+  intro?: string
+  service?: boolean
+}
+const { label, heading, intro, service } = Astro.props
+---
+
+<section class:list={['intro', !intro && 'compact', service && 'detail']}>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <ChevronRight />
+      {service && (
+        <>
+          <a href="/services">Services</a>
+          <ChevronRight />
+        </>
+      )}
+      <span aria-current="page">{label}</span>
+    </nav>
+    <div class="intro-inner split">
+      <div>
+        <h1>
+          {heading.slice(0, heading.lastIndexOf(' ') + 1)}
+          <span class="gradient">{heading.slice(heading.lastIndexOf(' ') + 1)}.</span>
+        </h1>
+        {intro && <p>{intro}</p>}
+        <slot />
+      </div>
+      <slot name="art">
+        <Orbit label={label} />
+      </slot>
+    </div>
+  </div>
+</section>

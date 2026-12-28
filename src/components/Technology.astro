@@ -1,0 +1,38 @@
+---
+import { PanelsTopLeft, Server, Smartphone, Database, Cloud, Unplug, ShieldCheck } from '@lucide/astro'
+const icons = [PanelsTopLeft, Server, Smartphone, Database, Cloud, Unplug, ShieldCheck]
+import { technology } from '../data/content'
+const full = Astro.props.full
+---
+
+<section class="section technology">
+  <div class="wrap">
+    <div class="eyebrow">Technology Ecosystem</div>
+    <h2>Tools for the Right Job</h2>
+    <p>We choose a stack based on your product, operating costs and the skills of the team maintaining it.</p>
+    <div class="tech-grid spaced">
+      {technology.map(([name, desc, ...items], index) => {
+        const ItemIcon = icons[index]
+        return (
+          <div class="tech-row">
+            <ItemIcon />
+            <div>
+              <h3>{name}</h3>
+              {full && <p>{desc}</p>}
+            </div>
+            <div class="tags">
+              {items.map((i) => (
+                <span>{i}</span>
+              ))}
+            </div>
+          </div>
+        )
+      })}
+    </div>
+    {!full && (
+      <a class="link" href="/technologies">
+        Explore Technologies
+      </a>
+    )}
+  </div>
+</section>

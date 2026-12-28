@@ -1,0 +1,21 @@
+---
+import Layout from '../components/Layout.astro'
+import Intro from '../components/Intro.astro'
+import Steps from '../components/Steps.astro'
+---
+
+<Layout
+  title="Our Software Development Process"
+  description="See what to expect from discovery, requirements, UI/UX design and development through quality assurance, deployment and ongoing maintenance."
+>
+  <Intro
+    label="Development Process"
+    heading="How We Build Software"
+    intro="You bring the business problem. Together we turn it into a scope, review working software and plan a release your users can rely on."
+  >
+    <a href="/#planner" class="btn actions">
+      Prepare Your Brief
+    </a>
+  </Intro>
+  <Steps full />
+</Layout>
